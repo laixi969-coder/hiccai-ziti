@@ -1,16 +1,12 @@
 {
-  "version": "0.6",
+  "version": "0.8",
   "status": "passed",
-  "case_count": 23,
-  "image_count": 16,
-  "pending_image_count": 7,
-  "style_count": 18,
-  "checks_passed": 1293,
+  "case_count": 40,
+  "image_count": 40,
+  "pending_image_count": 0,
+  "style_count": 35,
+  "lettering_reference_count": 24,
+  "checks_passed": 1974,
   "source_verbatim_checked": false,
-  "image_generation_tested": false,
-  "package_variant": "v0.6-expanded-xiaohongshu-calligraphy-flowing",
-  "date": "2026-12-05",
-  "v05_source_library_excerpt_hashes": "preserved intact (16/16)",
-  "v06_authored_cases": "7 new cases (C018-C024) validated; reference images pending due to image-model quota exhaustion",
-  "platform_upload_tested": false
+  "image_generation_tested": false
 }
