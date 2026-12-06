@@ -12,7 +12,7 @@ C018–C038 的展示海报使用整句新文案。图鉴标注海报中的新�
 
 ![hiccai-ziti V0.8 字体风格总览图鉴](docs/gallery-overview.jpg)
 
-> 记不住编号也没关系：只发文案时，Agent 会按 [选型路由](references/selector.md) 先给出 **3 个差异明显的风格候选**，回复 `1 / 2 / 3` 即可，告别盲选随机。
+[打开本地字体图鉴](docs/style-picker.html)。40 个案例一次展开，可搜索、切换原字样和海报，选中后复制调用指令。
 
 ---
 
@@ -28,7 +28,7 @@ git clone https://github.com/laixi969-coder/hiccai-ziti.git ~/.claude/skills/hic
 - **按案例编号**：`用 hiccai-ziti 的 C025 风格，帮我写「山与海 风与梦 我与你」，仅输出完整提示词`
 - **按风格编号**：`用 hiccai-ziti 的 S016-A，把「一盏清茶」做成禅意茶道透明艺术字`
 - **按大白话场景**：`用 hiccai-ziti 给我的户外露营片写「奔赴山海」，粗颗粒油画棒山野大字`
-- **不指定风格（3 选 1 确认）**：`用 hiccai-ziti 帮我写「山海皆可平」，先推荐 3 个风格给我选`
+- **从全部风格选**：`用 hiccai-ziti 帮我写「山海皆可平」，让我先选字样`
 
 ### 2. 即梦 / 豆包 / 扣子等平台
 - **即梦、豆包等平台**。为新文字提供 [portable-prompt.md](portable-prompt.md)、所选案例正文、原图成字要点与真实字层参考。只支持文生图的入口可用来试稿，95% 验收需与原图核对。
@@ -103,10 +103,11 @@ git clone https://github.com/laixi969-coder/hiccai-ziti.git ~/.claude/skills/hic
 ## 目录结构与维护脚本
 
 - [SKILL.md](SKILL.md)：Skill 入口与执行原则。
-- [references/selector.md](references/selector.md)：场景路由表与未指定风格时的 3 选 1 确认规则。
+- [references/selector.md](references/selector.md)：本地字体图鉴与场景路由。
 - [references/cases.md](references/cases.md)、[references/styles.md](references/styles.md)：人工完整索引；[manifest.json](manifest.json)、[references/styles.json](references/styles.json)：机器索引。
 - [references/transfer.md](references/transfer.md)、[references/execution.md](references/execution.md)、[references/review-use.md](references/review-use.md)：迁移规则、跨平台透明交付与 V0.3 成品审美评审说明。
 - `cases/` 存放字体正文、成字要点和来源审计，`assets/lettering/` 存放原字形透明层，`assets/` 顶层图片为图鉴中的展示海报。
 - [scripts/validate_package.py](scripts/validate_package.py)：Python 3 标准库静态校验（运行 `python3 scripts/validate_package.py`，可追加 `--zip 压缩包路径`）。
+- [scripts/build_style_picker.py](scripts/build_style_picker.py) 根据索引重建本地选字页。更新案例后运行 `python3 scripts/build_style_picker.py`。
 - [scripts/build_gallery.py](scripts/build_gallery.py)：更新或补齐参考图后，运行 `uv run --with pillow python3 scripts/build_gallery.py` 即可自动重新拼出总览图鉴。
 - [tests/v08-acceptance.md](tests/v08-acceptance.md)、[tests/validation.json](tests/validation.json)：静态验收范围与实际校验结果。
